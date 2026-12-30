@@ -1,114 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenFeed APIs — Live Domain/DMARC Auditor & B2B MCP Suite</title>
-  <meta name="description" content="Free instant DNS, DMARC, MX & B2B SaaS stack domain auditor + 5 zero-proxy MCP data APIs for Claude, Cursor, and RevOps teams.">
-  <style>
-    *{box-sizing:border-box}
-    body{font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#e2e8f0;margin:0;line-height:1.5}
-    .wrap{max-width:1040px;margin:0 auto;padding:36px 20px 64px}
-    .pill{display:inline-block;background:#064e3b;color:#6ee7b7;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;letter-spacing:.04em}
-    h1{font-size:2.4rem;margin:14px 0 10px;line-height:1.15}
-    .sub{color:#94a3b8;font-size:1.1rem;max-width:740px;margin-bottom:28px}
-    .box{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:22px;margin-bottom:28px}
-    .row{display:flex;gap:10px;flex-wrap:wrap}
-    input{flex:1;min-width:240px;background:#0b1120;color:#fff;border:1px solid #334155;border-radius:8px;padding:13px 15px;font-size:15px}
-    button{background:#10b981;color:#052e16;border:none;border-radius:8px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer}
-    button:hover{background:#34d399}
-    .res{margin-top:18px;display:none;background:#0b1120;border:1px solid #1e293b;border-radius:10px;padding:16px}
-    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:12px}
-    .k{background:#111827;padding:12px;border-radius:8px;border:1px solid #1f2937}
-    .kl{font-size:11px;color:#94a3b8;text-transform:uppercase}
-    .kv{font-size:16px;font-weight:700;margin-top:4px}
-    .ok{color:#34d399}.wn{color:#f87171}.am{color:#fbbf24}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:16px}
-    .card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
-    .card h3{margin:0 0 8px;font-size:1.05rem}
-    .card p{color:#94a3b8;font-size:.9rem;margin:0 0 14px}
-    a.btn{display:inline-block;text-align:center;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:13.5px}
-    .btn-apify{background:#1e293b;color:#38bdf8;border:1px solid #0284c7}
-    .btn-gold{background:#f59e0b;color:#18181b;font-weight:700}
-  </style>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>OpenFeed B2B — Free Bulk Domain/DMARC Auditor & Verified 2027 Lead Datasets</title>
+ <meta name="description" content="Audit up to 25 company domains live in your browser (MX, SPF, DMARC, SaaS Stack), preview verified 2027 B2B lead CSVs, or connect zero-key MCP tools.">
+ <style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#e2e8f0;margin:0;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+  .pill{display:inline-block;background:#064e3b;color:#6ee7b7;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;letter-spacing:.04em}
+  h1{font-size:2.25rem;margin:12px 0 10px;line-height:1.15}
+  .sub{color:#94a3b8;font-size:1.05rem;max-width:780px;margin-bottom:24px}
+  .box{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:22px;margin-bottom:26px}
+  textarea,input{width:100%;background:#0b1120;color:#fff;border:1px solid #334155;border-radius:8px;padding:12px 14px;font-size:14px;font-family:inherit}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  button{background:#10b981;color:#052e16;border:none;border-radius:8px;padding:11px 20px;font-size:14.5px;font-weight:700;cursor:pointer}
+  button:hover{background:#34d399}
+  .btn-sec{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+  .btn-sec:hover{background:#334155}
+  .ok{color:#34d399;font-weight:700}.wn{color:#f87171;font-weight:700}.am{color:#fbbf24;font-weight:700}
+  .tbl-wrap{overflow-x:auto;margin-top:14px;border:1px solid #1e293b;border-radius:10px;background:#0b1120}
+  table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+  th{background:#111827;color:#94a3b8;font-weight:600;text-transform:uppercase;font-size:11px;padding:10px 12px;border-bottom:1px solid #1f2937;white-space:nowrap}
+  td{padding:10px 12px;border-bottom:1px solid #1e293b;color:#cbd5e1;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tab{background:#0b1120;color:#94a3b8;border:1px solid #334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+  .tab.active{background:#10b981;color:#052e16;border-color:#10b981}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+  .card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+  .card.featured{border:2px solid #f59e0b;background:linear-gradient(180deg,#1c1917,#111827)}
+  .card h3{margin:4px 0 8px;font-size:1.08rem}
+  .card p{color:#94a3b8;font-size:.89rem;margin:0 0 14px}
+  .price{font-size:1.35rem;font-weight:800;color:#fff;margin-bottom:10px}
+  a.btn{display:inline-block;text-align:center;text-decoration:none;padding:11px 14px;border-radius:8px;font-weight:700;font-size:13.5px}
+  .btn-apify{background:#1e293b;color:#38bdf8;border:1px solid #0284c7}
+  .btn-gold{background:#f59e0b;color:#18181b}
+  .btn-green{background:#10b981;color:#052e16}
+  .stat-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:24px}
+  .stat{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:13px 15px}
+  .stat b{font-size:1.2rem;color:#34d399;display:block}
+  .stat span{font-size:12.5px;color:#94a3b8}
+ </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="pill">OPENFEED B2B & MCP INTELLIGENCE</span>
-  <h1>Zero-Proxy B2B Data APIs & Instant Domain Security Auditor</h1>
-  <p class="sub">Test any company domain live in your browser below, connect our open-source MCP server to Claude/Cursor, or download verified 2027 B2B lead datasets.</p>
+ <span class="pill">OPENFEED B2B • LIVE DNS TELEMETRY & VERIFIED DATASETS</span>
+ <h1>Instant Bulk Domain/DMARC Auditor & Verified B2B Lead Packs</h1>
+ <p class="sub">Audit up to 25 company domains at once directly in your browser (zero signup, live Cloudflare DoH), inspect real sample rows from our 2027 B2B outbound CSVs, or plug our open-source MCP server into Claude & Cursor.</p>
 
-  <div class="box">
-    <div style="font-weight:700;margin-bottom:10px">Free Instant Domain, MX, SPF/DMARC & SaaS Stack Check</div>
-    <div class="row">
-      <input id="dom" value="linear.app" placeholder="Enter any domain (e.g. stripe.com, vercel.com)...">
-      <button onclick="audit()">Audit Domain Live</button>
+ <div class="stat-bar">
+  <div class="stat"><b>84.5% Vulnerable</b><span>Of 200 newly launched AI/SaaS startups lack enforced DMARC (129 missing, 40 p=none)</span></div>
+  <div class="stat"><b>93.7% Google Workspace</b><span>Across 80 actively hiring Ashby/Greenhouse tech companies (100% DMARC enforced)</span></div>
+  <div class="stat"><b>100% RSS-Verified</b><span>Direct host/producer emails across 219 active B2B & tech podcasts (&lt;60d episodes)</span></div>
+ </div>
+
+ <div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+   <div style="font-weight:700;font-size:1.05rem">Free Bulk Domain, MX Gateway, SPF/DMARC & SaaS Stack Auditor (Up to 25 Domains)</div>
+   <span style="font-size:12px;color:#6ee7b7">100% Client-Side • Export to CSV</span>
+  </div>
+  <textarea id="doms" rows="3" placeholder="Paste 1 to 25 domains (comma or newline separated)...">anthropic.com, stripe.com, linear.app, vercel.com, braze.com</textarea>
+  <div class="row">
+   <button onclick="auditBulk()">Audit Domains Live</button>
+   <button class="btn-sec" id="dlBtn" style="display:none" onclick="exportCsv()">Download Audit CSV ↓</button>
+   <span id="statusTxt" style="font-size:13px;color:#94a3b8"></span>
+  </div>
+  <div id="resWrap" class="tbl-wrap" style="display:none"></div>
+  <div style="font-size:12.5px;color:#94a3b8;margin-top:10px">Auditing 500–50,000 domains? Run the <a href="https://apify.com/openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp" target="_blank" style="color:#38bdf8">Bulk RDAP, DNS & SaaS Stack API on Apify</a> ($1.25 / 1,000 domains).</div>
+ </div>
+
+ <div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+   <div>
+    <h2 style="margin:0;font-size:1.3rem">Verified 2027 B2B Outbound Datasets — Live Sample Explorer</h2>
+    <div style="color:#94a3b8;font-size:.9rem">Inspect real rows before buying. Full CSVs unlock all unmasked emails, salaries, SaaS stacks & custom openers instantly.</div>
+   </div>
+  </div>
+  <div class="tabs">
+   <button class="tab active" onclick="showTab('podcasts', this)">🎙️ 219 B2B & Tech Podcasts ($19)</button>
+   <button class="tab" onclick="showTab('hiring', this)">🏢 80 Hiring Tech Companies ($19)</button>
+   <button class="tab" onclick="showTab('startups', this)">🚀 200 New AI/SaaS Startups ($35 Bundle)</button>
+  </div>
+  <div id="sampleTbl" class="tbl-wrap"></div>
+
+  <div class="grid" style="margin-top:20px">
+   <div class="card">
+    <div>
+     <div style="font-size:11px;color:#34d399;font-weight:700;text-transform:uppercase">PR, Agencies & SaaS Founders</div>
+     <h3>219 Active B2B & Tech Podcasts</h3>
+     <div class="price">$19 <span style="font-size:12px;color:#94a3b8;font-weight:400">USD • Instant CSV</span></div>
+     <p>100% RSS-verified host/producer emails, active in last 60 days, listener personas, episode counts & custom AI sponsor openers ($0.08/lead).</p>
     </div>
-    <div id="res" class="res"></div>
-  </div>
+    <a class="btn btn-green" href="https://stietz.gumroad.com/l/b2b-tech-podcasts" target="_blank">Download 219 Podcasts ($19) →</a>
+   </div>
 
-  <div class="box" style="border-color:#b45309;background:linear-gradient(180deg,#1c1917,#111827)">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
-      <div>
-        <div style="color:#fbbf24;font-size:12px;font-weight:700;text-transform:uppercase">Ready-To-Use Outbound Pack • Save 40%</div>
-        <h2 style="margin:4px 0 6px;font-size:1.35rem">499 Verified B2B Tech Leads Mega-Bundle (3 CSVs)</h2>
-        <div style="color:#cbd5e1;font-size:.92rem">219 Active Tech Podcasts (Host Emails) + 80 Hiring Tech Companies (Salaries/Stack) + 200 New AI/SaaS Startups (DMARC Audit & Openers).</div>
-      </div>
-      <a class="btn btn-gold" href="https://stietz.gumroad.com/l/b2b-mega-bundle" target="_blank">Get All 3 CSVs ($35) →</a>
+   <div class="card">
+    <div>
+     <div style="font-size:11px;color:#38bdf8;font-weight:700;text-transform:uppercase">Recruiters, DevTools & RevOps</div>
+     <h3>80 Actively Hiring Tech Companies</h3>
+     <div class="price">$19 <span style="font-size:12px;color:#94a3b8;font-weight:400">USD • Instant CSV</span></div>
+     <p>Live Ashby, Greenhouse & Lever hiring counts, salary bands, verified MX gateways, DMARC policies, DNS SaaS stack & outbound hooks.</p>
     </div>
-  </div>
+    <a class="btn btn-green" href="https://stietz.gumroad.com/l/tech-hiring-signals" target="_blank">Download 80 Companies ($19) →</a>
+   </div>
 
-  <h2 style="font-size:1.3rem;margin-bottom:6px">5 Self-Serve Cloud APIs & MCP Tools</h2>
-  <div class="grid">
-    <div class="card"><div><h3>1. ATS Jobs, Salaries & Tech Stack</h3><p>Greenhouse, Ashby & Lever live roles, compensation bands, remote flags & tech signals.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/ats-jobs-salary-mcp-scraper" target="_blank">Run on Apify Store ↗</a></div>
-    <div class="card"><div><h3>2. Hacker News Hiring & Freelance</h3><p>Structured Who is Hiring, Candidate profiles, Show HN & de-obfuscated freelance emails.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/hn-who-is-hiring-freelance-leads-mcp" target="_blank">Run on Apify Store ↗</a></div>
-    <div class="card"><div><h3>3. Podcast Host Emails & Shows</h3><p>Active podcast discovery (<60d) with verified owner/producer emails from RSS.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/podcast-host-emails-episodes-mcp-scraper" target="_blank">Run on Apify Store ↗</a></div>
-    <div class="card"><div><h3>4. Shopify & WooCommerce Catalogs</h3><p>Universal e-commerce product pricing, discounts, SKUs & live stock status.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/shopify-woocommerce-product-catalog-mcp-api" target="_blank">Run on Apify Store ↗</a></div>
-    <div class="card"><div><h3>5. Bulk Domain RDAP, DNS & SaaS</h3><p> Enrich thousands of domains with official RDAP age, MX gateway, DMARC & SaaS stack.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp" target="_blank">Run on Apify Store ↗</a></div>
-    <div class="card"><div><h3>Open-Source Local MCP Server</h3><p>MIT-licensed Python stdio & Docker server for Claude Desktop, Cursor & VS Code.</p></div><a class="btn btn-apify" href="https://github.com/openfeed-mcp/b2b-mcp-data-toolkit" target="_blank">View on GitHub ↗</a></div>
+   <div class="card featured">
+    <div>
+     <div style="font-size:11px;color:#fbbf24;font-weight:700;text-transform:uppercase">Best Value • Save 40% (3-in-1 Pack)</div>
+     <h3>499 Verified B2B Leads Mega-Bundle</h3>
+     <div class="price">$35 <span style="font-size:12px;color:#cbd5e1;font-weight:400">USD • All 3 Full CSVs</span></div>
+     <p>Includes both packs above PLUS <b>200 Newly Launched AI/SaaS Startups</b> (169 with missing/weak DMARC, ~58 direct founder emails & launch openers).</p>
+    </div>
+    <a class="btn btn-gold" href="https://stietz.gumroad.com/l/b2b-mega-bundle" target="_blank">Get All 499 Leads ($35) →</a>
+   </div>
   </div>
+ </div>
+
+ <div class="box" style="border-color:#0284c7;background:#0c1526">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+   <div style="max-width:700px">
+    <div style="color:#38bdf8;font-size:12px;font-weight:700;text-transform:uppercase">100% Async • Proof-of-Work First</div>
+    <h3 style="margin:4px 0 6px;font-size:1.18rem">Need a Custom Scraped List or Raw CSV Enriched? ($49 Flat)</h3>
+    <div style="color:#cbd5e1;font-size:.9rem">Have 100–1,000 target companies, Shopify/WooCommerce stores, podcasts, or ATS boards? Send your niche or raw domain list—we reply with a <b>free 10-row verified sample</b> within 12 hours before you pay a cent.</div>
+   </div>
+   <a class="btn btn-apify" href="mailto:guilherme.stietz.it@gmail.com?subject=Custom%20B2B%20Dataset%20Sample%20Request">Request Free 10-Row Sample ✉</a>
+  </div>
+ </div>
+
+ <h2 style="font-size:1.3rem;margin-bottom:6px">5 Self-Serve Cloud APIs & Open-Source MCP Server</h2>
+ <div class="grid">
+  <div class="card"><div><h3>1. ATS Jobs, Salaries & Tech Stack</h3><p>Greenhouse, Ashby & Lever live roles, compensation bands, remote flags & tech signals.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/ats-jobs-salary-mcp-scraper" target="_blank">Run on Apify Store ↗</a></div>
+  <div class="card"><div><h3>2. Hacker News Hiring & Freelance</h3><p>Structured Who is Hiring, Candidate profiles, Show HN & de-obfuscated freelance emails.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/hn-who-is-hiring-freelance-leads-mcp" target="_blank">Run on Apify Store ↗</a></div>
+  <div class="card"><div><h3>3. Podcast Host Emails & Shows</h3><p>Active podcast discovery (&lt;60d) with verified owner/producer emails from RSS.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/podcast-host-emails-episodes-mcp-scraper" target="_blank">Run on Apify Store ↗</a></div>
+  <div class="card"><div><h3>4. Shopify & WooCommerce Catalogs</h3><p>Universal e-commerce product pricing, discounts, SKUs & live stock status.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/shopify-woocommerce-product-catalog-mcp-api" target="_blank">Run on Apify Store ↗</a></div>
+  <div class="card"><div><h3>5. Bulk Domain RDAP, DNS & SaaS</h3><p>Enrich thousands of domains with official RDAP age, MX gateway, DMARC & SaaS stack.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp" target="_blank">Run on Apify Store ↗</a></div>
+  <div class="card"><div><h3>Open-Source Local MCP Server</h3><p>MIT-licensed Python stdio & Docker server for Claude Desktop, Cursor & VS Code.</p></div><a class="btn btn-apify" href="https://github.com/openfeed-mcp/b2b-mcp-data-toolkit" target="_blank">View on GitHub ↗</a></div>
+ </div>
 </div>
 
 <script>
-const SAAS=[['Google Workspace',['google.com','google-site-verification']],['Microsoft 365',['outlook.com','ms=ms']],['Cloudflare',['cloudflare']],['AWS',['amazonses','awsdns','amazon-domain']],['Stripe',['stripe-verification']],['OpenAI',['openai-domain']],['HubSpot',['hubspot']],['Atlassian',['atlassian-domain']],['Vercel',['vercel','vc-domain']],['SendGrid',['sendgrid']]];
+const SAMPLES={"podcasts": [{"Podcast": "Breaking B2B - SaaS Marketing and B2B ", "Segment": "B2B SaaS Marketing", "Host Email (Locked)": "sa***@gmail.com", "Episodes": "520", "Latest Episode": "#519 How I Get Unlimited Ready-to-Buy Lead", "AI Sponsor Opener": "I was just listening to your latest episode, '#519 How I Get Unlimited Ready-t..."}, {"Podcast": "B2B SaaS Talks with Fexingo: Enterpris", "Segment": "B2B SaaS Sales & Procureme", "Host Email (Locked)": "bu***@fexingo.com", "Episodes": "288", "Latest Episode": "Why SaaS Vendors Lose Deals On Procurement", "AI Sponsor Opener": "I recently caught your episode, 'Why SaaS Vendors Lose Deals On Procurement Fr..."}, {"Podcast": "Cybersecurity Today", "Segment": "Cybersecurity News & Threa", "Host Email (Locked)": "ed***@technewsday.ca", "Episodes": "106", "Latest Episode": "Coinbase robbed on Christmas Day, AI attac", "AI Sponsor Opener": "I was just catching up on your latest episode, 'Coinbase robbed on Christmas D..."}, {"Podcast": "Cybersecurity Headlines", "Segment": "Daily Cybersecurity News", "Host Email (Locked)": "in***@cisoseries.com", "Episodes": "1931", "Latest Episode": "Claude Desktop's hidden inspection test, M", "AI Sponsor Opener": "I appreciate your concise updates, and your latest episode, 'Claude Desktop's ..."}, {"Podcast": "The CISO Perspective: Cybersecurity, A", "Segment": "Cybersecurity Leadership &", "Host Email (Locked)": "th***@gmail.com", "Episodes": "15", "Latest Episode": "What is ARTEX? AI-Powered Attacks and How ", "AI Sponsor Opener": "I found your discussion in 'What is ARTEX? AI-Powered Attacks and How to Stop ..."}, {"Podcast": "The Hacker's Cache", "Segment": "Offensive Cybersecurity & ", "Host Email (Locked)": "ky***@kyserclark.com", "Episodes": "93", "Latest Episode": "#92 Q&A: You’re Not Working Hard Enough to", "AI Sponsor Opener": "Your latest episode, '#92 Q&A: You’re Not Working Hard Enough to Break Into Cy..."}], "hiring": [{"Domain": "anthropic.com", "ATS": "GREENHOUSE", "Open Roles": "737 (62 remote)", "Salary Signal": "$222,800—$290,000", "MX / DMARC": "Google Workspace (reject)", "Verified SaaS Stack": "1Password, Atlassian, Cloudflare, Google Cloud/S"}, {"Domain": "stripe.com", "ATS": "GREENHOUSE", "Open Roles": "720 (107 remote)", "Salary Signal": "$161,637 - $238,700", "MX / DMARC": "Google Workspace (reject)", "Verified SaaS Stack": "Anthropic, Atlassian, DocuSign, Google Cloud/Sea"}, {"Domain": "cloudflare.com", "ATS": "GREENHOUSE", "Open Roles": "534 (2 remote)", "Salary Signal": "$166,000 - $208,000", "MX / DMARC": "mxa-canary.global.inbound.cf-emailsecurity.ne (reject)", "Verified SaaS Stack": "Atlassian, Cloudflare, Google Cloud/Search, Mail"}, {"Domain": "braze.com", "ATS": "GREENHOUSE", "Open Roles": "384 (6 remote)", "Salary Signal": "$149,000 - $234,000", "MX / DMARC": "Google Workspace (quarantine)", "Verified SaaS Stack": "AWS / Route53 / SES, AWS SES, Anthropic, Atlassi"}, {"Domain": "datadoghq.com", "ATS": "GREENHOUSE", "Open Roles": "374 (69 remote)", "Salary Signal": "$320,000—$400,000", "MX / DMARC": "Google Workspace (reject)", "Verified SaaS Stack": "AWS / Route53 / SES, AWS SES, Anthropic, Atlassi"}, {"Domain": "okta.com", "ATS": "GREENHOUSE", "Open Roles": "309 (20 remote)", "Salary Signal": "$94,000—$129,800", "MX / DMARC": "Proofpoint (reject)", "Verified SaaS Stack": "AWS / Route53 / SES, Anthropic, Atlassian, DocuS"}], "startups": [{"Startup Domain": "kantiai.com", "Category": "AI/ML, Speech Technology", "Founder Email": "de***@kantiai.com", "MX Gateway": "Cloudflare Email", "DMARC Status": "REJECT", "Launch Icebreaker": "Just saw your Show HN for Kanti TTS – a 254KB CPU-only, open-source neur..."}, {"Startup Domain": "utilityscoreboard.com", "Category": "Data Visualization", "Founder Email": "h***@inttodouble.com", "MX Gateway": "Cloudflare Email", "DMARC Status": "REJECT", "Launch Icebreaker": "Subject: Congrats on Utility Scoreboard's Show HN! A live utility outage..."}, {"Startup Domain": "callgeist.com", "Category": "AI Tools, Data Migration", "Founder Email": "j***@brandstetter.io", "MX Gateway": "Google Workspace", "DMARC Status": "MISSING", "Launch Icebreaker": "Subject: Congrats on Callgeist's Show HN! Helping users move artifacts o..."}, {"Startup Domain": "onekeystroke.com", "Category": "Niche Audio Software", "Founder Email": "he***@onekeystroke.com", "MX Gateway": "Cloudflare Email", "DMARC Status": "QUARANTINE", "Launch Icebreaker": "Hi s-xyz, just saw 'Jade Keyboard Sounds' on Show HN – a unique and deli..."}, {"Startup Domain": "wordle2.org", "Category": "Web Games, Entertainment", "Founder Email": "co***@wordle2.org", "MX Gateway": "Cloudflare Email", "DMARC Status": "MISSING", "Launch Icebreaker": "Hi donaldxs, congratulations on launching Wordle2 on Show HN! A free, un..."}, {"Startup Domain": "agentnativeregistry.com", "Category": "AI Tools, API Management", "Founder Email": "yo***@company.com", "MX Gateway": "inbound-smtp.us-east-1.a", "DMARC Status": "REJECT", "Launch Icebreaker": "Just saw your Show HN for Agent Native Registry – an open-source rubric ..."}]};
+const SAAS=[['Google',['google-site-verification']],['Microsoft 365',['outlook.com','ms=ms']],['Cloudflare',['cloudflare']],['AWS SES',['amazonses','awsdns']],['Stripe',['stripe-verification']],['OpenAI',['openai-domain']],['Anthropic',['anthropic-domain']],['HubSpot',['hubspot']],['Atlassian',['atlassian-domain']],['Slack',['slack-domain']],['Linear',['linear-domain']],['Notion',['notion-domain']],['SendGrid',['sendgrid']],['1Password',['1password']]];
+let lastAudit=[];
+
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function showTab(key, btn){
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ const rows=SAMPLES[key]||[];
+ if(!rows.length)return;
+ const cols=Object.keys(rows[0]);
+ let h='<table><thead><tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>';
+ for(const r of rows){
+  h+='<tr>'+cols.map(c=>`<td>${esc(r[c])}</td>`).join('')+'</tr>';
+ }
+ h+='</tbody></table>';
+ document.getElementById('sampleTbl').innerHTML=h;
+}
+
 async function q(d,t){
-  const urls=[
-    `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=${t}`,
-    `https://1.1.1.1/dns-query?name=${encodeURIComponent(d)}&type=${t}`,
-    `https://dns.google/resolve?name=${encodeURIComponent(d)}&type=${t}`
-  ];
-  for(const u of urls){
-    try{
-      const ctrl=new AbortController();
-      const id=setTimeout(()=>ctrl.abort(),3500);
-      const r=await fetch(u,{headers:{'Accept':'application/dns-json'},signal:ctrl.signal});
-      clearTimeout(id);
-      if(r.ok){const j=await r.json();return(j.Answer||[]).map(a=>String(a.data).replace(/^"|"$/g,''));}
-    }catch(e){}
-  }
-  return [];
+ const urls=[
+  `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=${t}`,
+  `https://1.1.1.1/dns-query?name=${encodeURIComponent(d)}&type=${t}`,
+  `https://dns.google/resolve?name=${encodeURIComponent(d)}&type=${t}`
+ ];
+ for(const u of urls){
+  try{
+   const ctrl=new AbortController();
+   const id=setTimeout(()=>ctrl.abort(),4000);
+   const r=await fetch(u,{headers:{'Accept':'application/dns-json'},signal:ctrl.signal});
+   clearTimeout(id);
+   if(r.ok){const j=await r.json();return(j.Answer||[]).map(a=>String(a.data).replace(/^"|"$/g,''));}
+  }catch(e){}
+ }
+ return [];
 }
-async function audit(){
-  const raw=document.getElementById('dom').value.trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'');
-  if(!raw)return;
-  const box=document.getElementById('res');box.style.display='block';box.innerHTML='Querying live DNS & DMARC records...';
-  const [mx,txt,dm,ns]=await Promise.all([q(raw,'MX'),q(raw,'TXT'),q('_dmarc.'+raw,'TXT'),q(raw,'NS')]);
-  const mxb=mx.join(' ').toLowerCase();
-  const gw=mxb.includes('google')?'Google Workspace':mxb.includes('outlook')?'Microsoft 365':mxb.includes('proton')?'ProtonMail':(mx[0]||'No MX');
-  const spf=txt.some(x=>x.toLowerCase().includes('v=spf1'));
-  let dmp='MISSING (Vulnerable)';
-  for(const x of dm){if(x.toLowerCase().includes('v=dmarc1')){const m=x.match(/p\s*=\s*([a-z]+)/i);dmp=m?m[1].toUpperCase():'PRESENT';}}
-  const blob=(mx.join(' ')+' '+txt.join(' ')+' '+ns.join(' ')).toLowerCase();
-  const stack=SAAS.filter(([_,ks])=>ks.some(k=>blob.includes(k))).map(([n])=>n);
-  box.innerHTML=`<div class="kpis">
-    <div class="k"><div class="kl">Domain</div><div class="kv">${raw}</div></div>
-    <div class="k"><div class="kl">Email Gateway (MX)</div><div class="kv">${gw}</div></div>
-    <div class="k"><div class="kl">SPF Record</div><div class="kv ${spf?'ok':'wn'}">${spf?'Present ✓':'Missing ✗'}</div></div>
-    <div class="k"><div class="kl">DMARC Policy</div><div class="kv ${dmp.includes('REJECT')||dmp.includes('QUARANTINE')?'ok':dmp.includes('NONE')?'am':'wn'}">${dmp}</div></div>
-  </div>
-  <div style="font-size:13.5px;color:#cbd5e1"><b>Detected DNS SaaS & Infra Stack:</b> ${stack.length?stack.join(' • '):'No public TXT verifications exposed'}</div>
-  <div style="font-size:12.5px;color:#94a3b8;margin-top:8px">Need to audit 1,000+ domains at once via API? Use <a href="https://apify.com/openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp" target="_blank" style="color:#38bdf8">OpenFeed Bulk RDAP & DNS Actor</a> ($1.25 / 1k domains).</div>`;
+
+async function auditOne(raw){
+ const [mx,txt,dm,ns]=await Promise.all([q(raw,'MX'),q(raw,'TXT'),q('_dmarc.'+raw,'TXT'),q(raw,'NS')]);
+ const mxb=mx.join(' ').toLowerCase();
+ const gw=mxb.includes('google')?'Google Workspace':mxb.includes('outlook')?'Microsoft 365':mxb.includes('pphosted')?'Proofpoint':mxb.includes('mimecast')?'Mimecast':mxb.includes('proton')?'ProtonMail':mxb.includes('zoho')?'Zoho Mail':mxb.includes('route.mx')||mxb.includes('cloudflare')?'Cloudflare Email':(mx[0]?mx[0].split(' ').pop().replace(/\.$/,''):'No MX');
+ const spf=txt.some(x=>x.toLowerCase().includes('v=spf1'));
+ let dmp='MISSING';
+ for(const x of dm){if(x.toLowerCase().includes('v=dmarc1')){const m=x.match(/p\s*=\s*([a-z]+)/i);dmp=m?m[1].toUpperCase():'PRESENT';}}
+ const blob=(mx.join(' ')+' '+txt.join(' ')+' '+ns.join(' ')).toLowerCase();
+ const stack=SAAS.filter(([_,ks])=>ks.some(k=>blob.includes(k))).map(([n])=>n);
+ return {domain:raw,gateway:gw,spf:spf?'Yes':'No',dmarc:dmp,saas:stack.join(', ')||'—'};
 }
+
+async function auditBulk(){
+ const rawList=document.getElementById('doms').value.split(/[\s,;]+/).map(s=>s.trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'')).filter(s=>s&&s.includes('.'));
+ const doms=[...new Set(rawList)].slice(0,25);
+ if(!doms.length)return;
+ const st=document.getElementById('statusTxt');
+ const wrap=document.getElementById('resWrap');
+ st.textContent=`Auditing ${doms.length} domain(s) via live DoH...`;
+ wrap.style.display='block';
+ wrap.innerHTML='<div style="padding:14px;color:#94a3b8">Running parallel DNS/MX/SPF/DMARC checks...</div>';
+ const out=[];
+ for(let i=0;i<doms.length;i+=5){
+  const chunk=await Promise.all(doms.slice(i,i+5).map(auditOne));
+  out.push(...chunk);
+ }
+ lastAudit=out;
+ let h='<table><thead><tr><th>Domain</th><th>Email Gateway (MX)</th><th>SPF</th><th>DMARC Policy</th><th>Detected DNS SaaS Stack</th></tr></thead><tbody>';
+ for(const r of out){
+  const dc=(r.dmarc==='REJECT'||r.dmarc==='QUARANTINE')?'ok':(r.dmarc==='NONE'?'am':'wn');
+  const sc=r.spf==='Yes'?'ok':'wn';
+  h+=`<tr><td><b>${esc(r.domain)}</b></td><td>${esc(r.gateway)}</td><td class="${sc}">${r.spf}</td><td class="${dc}">${esc(r.dmarc)}</td><td>${esc(r.saas)}</td></tr>`;
+ }
+ h+='</tbody></table>';
+ wrap.innerHTML=h;
+ st.textContent=`Completed: ${out.length} domain(s) audited.`;
+ document.getElementById('dlBtn').style.display='inline-block';
+}
+
+function exportCsv(){
+ if(!lastAudit.length)return;
+ const lines=['domain,email_gateway,has_spf,dmarc_policy,detected_saas'];
+ for(const r of lastAudit){
+  lines.push([r.domain,r.gateway,r.spf,r.dmarc,`"${r.saas.replace(/"/g,'""')}"`].join(','));
+ }
+ const blob=new Blob([lines.join('\n')],{type:'text/csv'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='openfeed_domain_audit.csv';
+ a.click();
+}
+
+showTab('podcasts', document.querySelector('.tab'));
 </script>
 </body>
 </html>
