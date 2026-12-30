@@ -1,0 +1,16 @@
+# OpenFeed APIs — Zero-Proxy B2B Data Intelligence & MCP Suite
+
+> Deterministic, zero-proxy B2B APIs, open-source MCP server, and verified 2027 outbound datasets.
+
+## Live Cloud APIs (Apify Store & MCP)
+- [ATS Jobs, Salaries & Tech Stack API](https://apify.com/openfeed-mcp/ats-jobs-salary-mcp-scraper): Live Greenhouse, Ashby & Lever roles, compensation bands, and tech-stack signals.
+- [Hacker News Hiring & Freelance Leads API](https://apify.com/openfeed-mcp/hn-who-is-hiring-freelance-leads-mcp): Monthly Who is Hiring, Candidate profiles, Show HN, and de-obfuscated freelance emails.
+- [Podcast Host Emails & Active Shows API](https://apify.com/openfeed-mcp/podcast-host-emails-episodes-mcp-scraper): Verified podcast owner/producer emails (<60 days active) via Apple API + RSS.
+- [Shopify & WooCommerce Product Catalog API](https://apify.com/openfeed-mcp/shopify-woocommerce-product-catalog-mcp-api): Universal product pricing, sale status, SKUs, and live stock availability.
+- [Domain WHOIS (RDAP), DNS, DMARC & SaaS Stack API](https://apify.com/openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp): Bulk official RDAP age, MX gateway, SPF/DMARC security policy, and TXT SaaS stack.
+
+## Open-Source Local MCP Server
+- [GitHub Repository (MIT License)](https://github.com/openfeed-mcp/b2b-mcp-data-toolkit): Standalone Python stdio & Docker MCP server requiring zero API keys.
+
+## Verified 2027 B2B Outbound Datasets (CSV)
+- [499 Verified B2B Tech Leads Mega-Bundle ($35)](https://stietz.gumroad.com/l/b2b-mega-bundle): 219 Active Tech Podcasts + 80 Hiring Tech Companies + 200 New AI/SaaS Startups with AI openers.

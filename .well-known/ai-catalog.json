@@ -1,21 +1,10 @@
 {
-  "version": "1.0",
-  "publisher": {
-    "name": "OpenFeed APIs",
-    "url": "https://openfeed-mcp.github.io"
-  },
-  "mcpServers": [
+  "specVersion": "0.9",
+  "entries": [
     {
-      "name": "openfeed-b2b-mcp",
-      "title": "OpenFeed B2B Lead-Gen & Intelligence MCP",
-      "description": "Zero-proxy B2B intelligence suite: ATS jobs & salaries, Hacker News hiring/freelance leads, verified podcast host emails, Shopify/WooCommerce catalogs, and RDAP/DNS SaaS stack.",
-      "repository": "https://github.com/openfeed-mcp/b2b-mcp-data-toolkit",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mcp.apify.com"
-        }
-      ]
+      "identifier": "io.github.ginfreecss1999/openfeed-b2b-mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://openfeed-mcp.github.io/.well-known/mcp/server-card.json"
     }
   ]
 }
