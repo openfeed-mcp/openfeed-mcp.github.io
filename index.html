@@ -179,16 +179,64 @@ async function q(d,t){
  return [];
 }
 
+async function countSpfLookups(spfStr, depth=0, seen=new Set()){
+ if(depth>3)return 0;
+ const tokens=spfStr.toLowerCase().split(/\s+/);
+ let count=0;
+ const incDomains=[];
+ for(const tk of tokens){
+  const clean=tk.replace(/^[+~?-]/,'');
+  if(clean.startsWith('include:')){count++;incDomains.push(clean.slice(8));}
+  else if(clean.startsWith('redirect=')){count++;incDomains.push(clean.slice(9));}
+  else if(clean==='a'||clean.startsWith('a:')||clean.startsWith('a/')||clean==='mx'||clean.startsWith('mx:')||clean.startsWith('mx/')||clean==='ptr'||clean.startsWith('ptr:')||clean.startsWith('exists:')){count++;}
+ }
+ for(const d of incDomains.slice(0,8)){
+  if(d&&!seen.has(d)){
+   seen.add(d);
+   const subTxt=await q(d,'TXT');
+   const subSpf=subTxt.find(x=>x.toLowerCase().startsWith('v=spf1'));
+   if(subSpf)count+=await countSpfLookups(subSpf,depth+1,seen);
+  }
+ }
+ return count;
+}
+
 async function auditOne(raw){
  const [mx,txt,dm,ns]=await Promise.all([q(raw,'MX'),q(raw,'TXT'),q('_dmarc.'+raw,'TXT'),q(raw,'NS')]);
  const mxb=mx.join(' ').toLowerCase();
- const gw=mxb.includes('google')?'Google Workspace':mxb.includes('outlook')?'Microsoft 365':mxb.includes('pphosted')?'Proofpoint':mxb.includes('mimecast')?'Mimecast':mxb.includes('proton')?'ProtonMail':mxb.includes('zoho')?'Zoho Mail':mxb.includes('route.mx')||mxb.includes('cloudflare')?'Cloudflare Email':(mx[0]?mx[0].split(' ').pop().replace(/\.$/,''):'No MX');
- const spf=txt.some(x=>x.toLowerCase().includes('v=spf1'));
+ const hasMx=mx.length>0 && mx[0].trim()!=='.' && mx[0].trim()!=='0 .';
+ const gw=!hasMx?'No MX (Non-Sending)':mxb.includes('google')?'Google Workspace':mxb.includes('outlook')?'Microsoft 365':mxb.includes('pphosted')?'Proofpoint':mxb.includes('mimecast')?'Mimecast':mxb.includes('proton')?'ProtonMail':mxb.includes('zoho')?'Zoho Mail':mxb.includes('route.mx')||mxb.includes('cloudflare')?'Cloudflare Email':mx[0].split(' ').pop().replace(/\.$/,'');
+ const spfRecs=txt.filter(x=>x.toLowerCase().trim().startsWith('v=spf1'));
+ let spfStatus='Missing';
+ if(spfRecs.length>1){
+  spfStatus=`PermError (${spfRecs.length} SPF records!)`;
+ }else if(spfRecs.length===1){
+  const s0=spfRecs[0].toLowerCase().trim();
+  if(!hasMx && s0==='v=spf1 -all'){
+   spfStatus='Locked (v=spf1 -all)';
+  }else{
+   const lkp=await countSpfLookups(spfRecs[0]);
+   spfStatus=lkp>10?`Warn (${lkp}/10 lookups!)`:`Valid (${lkp}/10 lookups)`;
+  }
+ }else if(!hasMx){
+  spfStatus='Missing (Add v=spf1 -all)';
+ }
  let dmp='MISSING';
- for(const x of dm){if(x.toLowerCase().includes('v=dmarc1')){const m=x.match(/p\s*=\s*([a-z]+)/i);dmp=m?m[1].toUpperCase():'PRESENT';}}
+ for(const x of dm){
+  if(x.toLowerCase().includes('v=dmarc1')){
+   const mp=x.match(/(?:^|;\s*)p\s*=\s*([a-z]+)/i);
+   const sp=x.match(/(?:^|;\s*)sp\s*=\s*([a-z]+)/i);
+   const pVal=mp?mp[1].toUpperCase():'PRESENT';
+   const spVal=sp?sp[1].toUpperCase():null;
+   dmp=spVal?`${pVal} (sp=${spVal})`:pVal;
+  }
+ }
  const blob=(mx.join(' ')+' '+txt.join(' ')+' '+ns.join(' ')).toLowerCase();
  const stack=SAAS.filter(([_,ks])=>ks.some(k=>blob.includes(k))).map(([n])=>n);
- return {domain:raw,gateway:gw,spf:spf?'Yes':'No',dmarc:dmp,saas:stack.join(', ')||'—'};
+ if(!hasMx && (dmp==='MISSING'||dmp.startsWith('NONE')) && spfRecs.length===0){
+  stack.unshift('⚠ Parked/No-MX Spoofable');
+ }
+ return {domain:raw,gateway:gw,spf:spfStatus,dmarc:dmp,saas:stack.join(', ')||'—'};
 }
 
 async function auditBulk(){
@@ -208,8 +256,8 @@ async function auditBulk(){
  lastAudit=out;
  let h='<table><thead><tr><th>Domain</th><th>Email Gateway (MX)</th><th>SPF</th><th>DMARC Policy</th><th>Detected DNS SaaS Stack</th></tr></thead><tbody>';
  for(const r of out){
-  const dc=(r.dmarc==='REJECT'||r.dmarc==='QUARANTINE')?'ok':(r.dmarc==='NONE'?'am':'wn');
-  const sc=r.spf==='Yes'?'ok':'wn';
+  const dc=(r.dmarc.startsWith('REJECT')||r.dmarc.startsWith('QUARANTINE'))?(r.dmarc.includes('sp=NONE')?'am':'ok'):(r.dmarc.startsWith('NONE')?'am':'wn');
+  const sc=(r.spf.startsWith('Valid')||r.spf.startsWith('Locked'))?'ok':(r.spf.startsWith('Warn')?'am':'wn');
   h+=`<tr><td><b>${esc(r.domain)}</b></td><td>${esc(r.gateway)}</td><td class="${sc}">${r.spf}</td><td class="${dc}">${esc(r.dmarc)}</td><td>${esc(r.saas)}</td></tr>`;
  }
  h+='</tbody></table>';
