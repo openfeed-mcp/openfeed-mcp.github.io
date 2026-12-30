@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenFeed APIs — Live Domain/DMARC Auditor & B2B MCP Suite</title>
+  <meta name="description" content="Free instant DNS, DMARC, MX & B2B SaaS stack domain auditor + 5 zero-proxy MCP data APIs for Claude, Cursor, and RevOps teams.">
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#e2e8f0;margin:0;line-height:1.5}
+    .wrap{max-width:1040px;margin:0 auto;padding:36px 20px 64px}
+    .pill{display:inline-block;background:#064e3b;color:#6ee7b7;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;letter-spacing:.04em}
+    h1{font-size:2.4rem;margin:14px 0 10px;line-height:1.15}
+    .sub{color:#94a3b8;font-size:1.1rem;max-width:740px;margin-bottom:28px}
+    .box{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:22px;margin-bottom:28px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    input{flex:1;min-width:240px;background:#0b1120;color:#fff;border:1px solid #334155;border-radius:8px;padding:13px 15px;font-size:15px}
+    button{background:#10b981;color:#052e16;border:none;border-radius:8px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer}
+    button:hover{background:#34d399}
+    .res{margin-top:18px;display:none;background:#0b1120;border:1px solid #1e293b;border-radius:10px;padding:16px}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:12px}
+    .k{background:#111827;padding:12px;border-radius:8px;border:1px solid #1f2937}
+    .kl{font-size:11px;color:#94a3b8;text-transform:uppercase}
+    .kv{font-size:16px;font-weight:700;margin-top:4px}
+    .ok{color:#34d399}.wn{color:#f87171}.am{color:#fbbf24}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:16px}
+    .card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+    .card h3{margin:0 0 8px;font-size:1.05rem}
+    .card p{color:#94a3b8;font-size:.9rem;margin:0 0 14px}
+    a.btn{display:inline-block;text-align:center;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:13.5px}
+    .btn-apify{background:#1e293b;color:#38bdf8;border:1px solid #0284c7}
+    .btn-gold{background:#f59e0b;color:#18181b;font-weight:700}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">OPENFEED B2B & MCP INTELLIGENCE</span>
+  <h1>Zero-Proxy B2B Data APIs & Instant Domain Security Auditor</h1>
+  <p class="sub">Test any company domain live in your browser below, connect our open-source MCP server to Claude/Cursor, or download verified 2027 B2B lead datasets.</p>
+
+  <div class="box">
+    <div style="font-weight:700;margin-bottom:10px">Free Instant Domain, MX, SPF/DMARC & SaaS Stack Check</div>
+    <div class="row">
+      <input id="dom" value="linear.app" placeholder="Enter any domain (e.g. stripe.com, vercel.com)...">
+      <button onclick="audit()">Audit Domain Live</button>
+    </div>
+    <div id="res" class="res"></div>
+  </div>
+
+  <div class="box" style="border-color:#b45309;background:linear-gradient(180deg,#1c1917,#111827)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+      <div>
+        <div style="color:#fbbf24;font-size:12px;font-weight:700;text-transform:uppercase">Ready-To-Use Outbound Pack • Save 40%</div>
+        <h2 style="margin:4px 0 6px;font-size:1.35rem">499 Verified B2B Tech Leads Mega-Bundle (3 CSVs)</h2>
+        <div style="color:#cbd5e1;font-size:.92rem">219 Active Tech Podcasts (Host Emails) + 80 Hiring Tech Companies (Salaries/Stack) + 200 New AI/SaaS Startups (DMARC Audit & Openers).</div>
+      </div>
+      <a class="btn btn-gold" href="https://stietz.gumroad.com/l/b2b-mega-bundle" target="_blank">Get All 3 CSVs ($35) →</a>
+    </div>
+  </div>
+
+  <h2 style="font-size:1.3rem;margin-bottom:6px">5 Self-Serve Cloud APIs & MCP Tools</h2>
+  <div class="grid">
+    <div class="card"><div><h3>1. ATS Jobs, Salaries & Tech Stack</h3><p>Greenhouse, Ashby & Lever live roles, compensation bands, remote flags & tech signals.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/ats-jobs-salary-mcp-scraper" target="_blank">Run on Apify Store ↗</a></div>
+    <div class="card"><div><h3>2. Hacker News Hiring & Freelance</h3><p>Structured Who is Hiring, Candidate profiles, Show HN & de-obfuscated freelance emails.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/hn-who-is-hiring-freelance-leads-mcp" target="_blank">Run on Apify Store ↗</a></div>
+    <div class="card"><div><h3>3. Podcast Host Emails & Shows</h3><p>Active podcast discovery (<60d) with verified owner/producer emails from RSS.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/podcast-host-emails-episodes-mcp-scraper" target="_blank">Run on Apify Store ↗</a></div>
+    <div class="card"><div><h3>4. Shopify & WooCommerce Catalogs</h3><p>Universal e-commerce product pricing, discounts, SKUs & live stock status.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/shopify-woocommerce-product-catalog-mcp-api" target="_blank">Run on Apify Store ↗</a></div>
+    <div class="card"><div><h3>5. Bulk Domain RDAP, DNS & SaaS</h3><p> Enrich thousands of domains with official RDAP age, MX gateway, DMARC & SaaS stack.</p></div><a class="btn btn-apify" href="https://apify.com/openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp" target="_blank">Run on Apify Store ↗</a></div>
+    <div class="card"><div><h3>Open-Source Local MCP Server</h3><p>MIT-licensed Python stdio & Docker server for Claude Desktop, Cursor & VS Code.</p></div><a class="btn btn-apify" href="https://github.com/openfeed-mcp/b2b-mcp-data-toolkit" target="_blank">View on GitHub ↗</a></div>
+  </div>
+</div>
+
+<script>
+const SAAS=[['Google Workspace',['google.com','google-site-verification']],['Microsoft 365',['outlook.com','ms=ms']],['Cloudflare',['cloudflare']],['AWS',['amazonses','awsdns','amazon-domain']],['Stripe',['stripe-verification']],['OpenAI',['openai-domain']],['HubSpot',['hubspot']],['Atlassian',['atlassian-domain']],['Vercel',['vercel','vc-domain']],['SendGrid',['sendgrid']]];
+async function q(d,t){const r=await fetch(`https://dns.google/resolve?name=${encodeURIComponent(d)}&type=${t}`);const j=await r.json();return(j.Answer||[]).map(a=>a.data.replace(/^"|"$/g,''));}
+async function audit(){
+  const raw=document.getElementById('dom').value.trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'');
+  if(!raw)return;
+  const box=document.getElementById('res');box.style.display='block';box.innerHTML='Querying live DNS & DMARC records...';
+  const [mx,txt,dm,ns]=await Promise.all([q(raw,'MX'),q(raw,'TXT'),q('_dmarc.'+raw,'TXT'),q(raw,'NS')]);
+  const mxb=mx.join(' ').toLowerCase();
+  const gw=mxb.includes('google')?'Google Workspace':mxb.includes('outlook')?'Microsoft 365':mxb.includes('proton')?'ProtonMail':(mx[0]||'No MX');
+  const spf=txt.some(x=>x.toLowerCase().includes('v=spf1'));
+  let dmp='MISSING (Vulnerable)';
+  for(const x of dm){if(x.toLowerCase().includes('v=dmarc1')){const m=x.match(/p\s*=\s*([a-z]+)/i);dmp=m?m[1].toUpperCase():'PRESENT';}}
+  const blob=(mx.join(' ')+' '+txt.join(' ')+' '+ns.join(' ')).toLowerCase();
+  const stack=SAAS.filter(([_,ks])=>ks.some(k=>blob.includes(k))).map(([n])=>n);
+  box.innerHTML=`<div class="kpis">
+    <div class="k"><div class="kl">Domain</div><div class="kv">${raw}</div></div>
+    <div class="k"><div class="kl">Email Gateway (MX)</div><div class="kv">${gw}</div></div>
+    <div class="k"><div class="kl">SPF Record</div><div class="kv ${spf?'ok':'wn'}">${spf?'Present ✓':'Missing ✗'}</div></div>
+    <div class="k"><div class="kl">DMARC Policy</div><div class="kv ${dmp.includes('REJECT')||dmp.includes('QUARANTINE')?'ok':dmp.includes('NONE')?'am':'wn'}">${dmp}</div></div>
+  </div>
+  <div style="font-size:13.5px;color:#cbd5e1"><b>Detected DNS SaaS & Infra Stack:</b> ${stack.length?stack.join(' • '):'No public TXT verifications exposed'}</div>
+  <div style="font-size:12.5px;color:#94a3b8;margin-top:8px">Need to audit 1,000+ domains at once via API? Use <a href="https://apify.com/openfeed-mcp/domain-whois-rdap-dns-tech-stack-mcp" target="_blank" style="color:#38bdf8">OpenFeed Bulk RDAP & DNS Actor</a> ($1.25 / 1k domains).</div>`;
+}
+</script>
+</body>
+</html>
