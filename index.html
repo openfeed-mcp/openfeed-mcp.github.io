@@ -71,7 +71,23 @@
 
 <script>
 const SAAS=[['Google Workspace',['google.com','google-site-verification']],['Microsoft 365',['outlook.com','ms=ms']],['Cloudflare',['cloudflare']],['AWS',['amazonses','awsdns','amazon-domain']],['Stripe',['stripe-verification']],['OpenAI',['openai-domain']],['HubSpot',['hubspot']],['Atlassian',['atlassian-domain']],['Vercel',['vercel','vc-domain']],['SendGrid',['sendgrid']]];
-async function q(d,t){const r=await fetch(`https://dns.google/resolve?name=${encodeURIComponent(d)}&type=${t}`);const j=await r.json();return(j.Answer||[]).map(a=>a.data.replace(/^"|"$/g,''));}
+async function q(d,t){
+  const urls=[
+    `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=${t}`,
+    `https://1.1.1.1/dns-query?name=${encodeURIComponent(d)}&type=${t}`,
+    `https://dns.google/resolve?name=${encodeURIComponent(d)}&type=${t}`
+  ];
+  for(const u of urls){
+    try{
+      const ctrl=new AbortController();
+      const id=setTimeout(()=>ctrl.abort(),3500);
+      const r=await fetch(u,{headers:{'Accept':'application/dns-json'},signal:ctrl.signal});
+      clearTimeout(id);
+      if(r.ok){const j=await r.json();return(j.Answer||[]).map(a=>String(a.data).replace(/^"|"$/g,''));}
+    }catch(e){}
+  }
+  return [];
+}
 async function audit(){
   const raw=document.getElementById('dom').value.trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'');
   if(!raw)return;
